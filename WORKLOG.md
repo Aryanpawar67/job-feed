@@ -9,6 +9,62 @@ A step-by-step record of how this repo went from the starter zip to the deployed
 
 ---
 
+## 0. The assignment
+
+A shortlisting task from Pehla Kadam (a fictional company made up for the task; all data is made up). The role is full-time, in person at their office in Baner, Pune.
+
+### What the starter zip contained
+
+`job-feed-starter.zip` was a small Python project, a "fresher job feed":
+
+```
+job-feed-starter/
+├── README.md            one paragraph: what the repo is and how to run tests
+├── ISSUE.md             the four things to do (below)
+├── jobfeed/
+│   ├── __init__.py      empty
+│   └── feed.py          ~40 lines: load, normalize_city, min_years, is_fresher, dedupe, fresher_feed
+├── tests/
+│   └── test_feed.py     3 tests
+└── data/
+    └── jobs.json        325 fictional job posts
+```
+
+Each post has 7 fields: `id`, `title`, `company`, `city`, `experience`, `posted_on`, `url`. The data was deliberately messy: mixed-case and old city names, 10 different ways of writing experience, and duplicate posts.
+
+**Starting state:** `pytest -q` → **3 failed**:
+- `test_city_aliases_ignore_case`: `normalize_city("Bangalore")` should give `"Bengaluru"`.
+- `test_min_years_takes_the_lowest_number`: `min_years("0-2 yrs")` should be `0`, and `min_years("1-3 years")` should be `1`.
+- `test_dedupe_ignores_case_and_tracking_params`: the same post with a different title case and a `?utm_source=feed` URL should be removed as a duplicate.
+
+### What was asked (`ISSUE.md` + the task brief)
+
+1. **Fix the bug.** "Freshers are missing from the feed": "0-2 yrs" and "1-3 years" posts were judged on the wrong number, and city/duplicate cleaning was case-sensitive. Make all tests pass **without changing the tests**.
+2. **Do ONE track:**
+   - **Backend:** add `search(jobs, city=None, role_contains=None, fresher_only=True)` to `jobfeed/feed.py` and serve it as `GET /jobs?city=Pune&q=analyst` (any framework). Return JSON sorted newest first. Deploy if possible.
+   - **Frontend:** one mobile-first page showing the fresher feed with a city filter and a search box, deployed (Vercel, Netlify, GitHub Pages…).
+3. **Write `NOTES.md`:** what broke, what changed and what was thrown away, in **max 10 lines**.
+4. **Push to a public GitHub repo** and **keep the function names as they are**, because they run their own **hidden tests** on the code.
+
+### Submission and rules
+
+- **Form:**
+  - Deadline: Thursday 10 December 2026, 11:59 pm IST, via their form.
+  - Answers: the GitHub link as the "answer sheet" and the live URL.
+  - Written answers: what broke and what was thrown away, plus the prompts used.
+  - Personal details: joining date, commute, 12-month goal and expected CTC.
+- **Rules that shaped the decisions in this log:**
+  - **"Any AI tool is allowed. Paste your prompts."** That's why this log says plainly what the AI did.
+  - **"If shortlisted, you will change your own work live on a short call."** So the code is kept small and readable, without framework magic.
+  - **"Honest limits score higher than polished claims. Say what you could not do."** Hence the limits section, and the judgment call is written down, not hidden.
+  - **"Expected time: 60 to 90 minutes. Do not spend days on it."** Hence stopping at a docs page instead of building more.
+
+### Reading the brief: constraints taken from it
+
+- **Hidden tests** mean the function names and signatures can't change, the return types should stay plain (a list of dicts), and the code should survive inputs the visible tests don't cover.
+- **"Do ONE track"** means no job-card UI, which would turn the backend track into the frontend track.
+- **"Return JSON"** means `/jobs` stays JSON, even for browsers.
+
 ## 1. Understand before changing anything
 
 - Read `ISSUE.md`, `README.md`, `jobfeed/feed.py` and `tests/test_feed.py`.
