@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "api/jobs.py": { "includeFiles": "{jobfeed,data}/**" }
+  },
+  "rewrites": [
+    { "source": "/jobs", "destination": "/api/jobs" },
+    { "source": "/", "destination": "/api/jobs" }
+  ]
+}

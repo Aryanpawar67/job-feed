@@ -4,4 +4,7 @@ A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictiona
 Run the tests: `pip install pytest && pytest -q`. Three tests fail today. See `ISSUE.md`.
 
 ## API
-`python app.py` then `curl 'localhost:8000/jobs?city=Pune&q=analyst'` (set `PORT` to change). Returns JSON, newest first.
+`GET /jobs?city=Pune&q=analyst[&fresher_only=false]` returns JSON, newest first. City ignores case and aliases (`bangalore` = Bengaluru); `q` is a case-insensitive title substring.
+
+- Local: `python -m jobfeed.server`, then `curl 'localhost:8000/jobs?city=Pune&q=analyst'` (set `PORT` to change).
+- Vercel: `api/jobs.py` wraps the same handler; `vercel.json` rewrites `/jobs` to it. No dependencies to install.

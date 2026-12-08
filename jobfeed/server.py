@@ -1,6 +1,7 @@
 """GET /jobs?city=Pune&q=analyst[&fresher_only=false] -> JSON, newest first. Stdlib only.
 
-Run: python app.py  (PORT env var, default 8000)
+Local: python -m jobfeed.server  (PORT env var, default 8000)
+Vercel: api/jobs.py re-exports Handler; vercel.json rewrites /jobs -> /api/jobs.
 """
 import json, os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -22,7 +23,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlparse(self.path)
-        if url.path.rstrip("/") != "/jobs":
+        path = url.path.rstrip("/")
+        if path in ("", "/api"):
+            return self._send(200, {"try": "/jobs?city=Pune&q=analyst", "params": ["city", "q", "fresher_only"]})
+        if path not in ("/jobs", "/api/jobs"):  # Vercel may hand us either form
             return self._send(404, {"error": "not found; try /jobs?city=Pune&q=analyst"})
         p = {k: v[0] for k, v in parse_qs(url.query).items()}
         fresher_only = p.get("fresher_only", "true").lower() not in ("false", "0", "no")
