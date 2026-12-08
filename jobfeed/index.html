@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresher Job Feed API</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#fafaf9; --fg:#1c1917; --muted:#57534e; --line:#e7e5e4; --card:#fff; --accent:#0f766e; --code:#f5f5f4; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0c0a09; --fg:#f5f5f4; --muted:#a8a29e; --line:#292524; --card:#1c1917; --accent:#2dd4bf; --code:#292524; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1rem; margin: 28px 0 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  p { margin: 0 0 12px; }
+  .sub { color: var(--muted); }
+  code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  a { color: var(--accent); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  ul.examples { list-style: none; padding: 0; margin: 0; }
+  ul.examples li { padding: 10px 0; border-top: 1px solid var(--line); }
+  ul.examples li:first-child { border-top: 0; padding-top: 0; }
+  ul.examples a { font: 0.92em ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; }
+  ul.examples span { display: block; color: var(--muted); font-size: .9em; }
+  table { width: 100%; border-collapse: collapse; font-size: .95em; }
+  th, td { text-align: left; padding: 8px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; border-top: 0; }
+  form { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+  label { display: grid; gap: 4px; font-size: .9em; color: var(--muted); }
+  select, input[type=text] { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; width: 100%; }
+  .row { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  button { font: inherit; background: var(--accent); color: var(--bg); border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer; font-weight: 600; }
+  .check { display: flex; gap: 6px; align-items: center; font-size: .9em; color: var(--muted); }
+  footer { margin-top: 32px; color: var(--muted); font-size: .85em; }
+  @media (max-width: 480px) { form { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fresher Job Feed API</h1>
+  <p class="sub">{{FRESHERS}} fresher posts (from {{TOTAL}} raw, after deduping and cleaning). One endpoint, JSON out, newest first.</p>
+
+  <h2>Try it</h2>
+  <div class="card">
+    <form action="/jobs" method="get">
+      <label>City
+        <select name="city">
+          <option value="">Any city</option>
+          {{CITY_OPTIONS}}
+        </select>
+      </label>
+      <label>Role contains
+        <input type="text" name="q" placeholder="e.g. analyst">
+      </label>
+      <div class="row">
+        <button type="submit">Get JSON</button>
+        <label class="check"><input type="checkbox" name="fresher_only" value="false"> include non-fresher posts</label>
+      </div>
+    </form>
+  </div>
+
+  <h2>Examples</h2>
+  <div class="card">
+    <ul class="examples">
+      <li><a href="/jobs?city=Pune&amp;q=analyst">/jobs?city=Pune&amp;q=analyst</a><span>Analyst roles in Pune</span></li>
+      <li><a href="/jobs?city=bangalore">/jobs?city=bangalore</a><span>City aliases and case are handled: bangalore → Bengaluru</span></li>
+      <li><a href="/jobs?q=intern">/jobs?q=intern</a><span>Title search, case-insensitive</span></li>
+      <li><a href="/jobs">/jobs</a><span>The whole fresher feed</span></li>
+    </ul>
+  </div>
+
+  <h2>Parameters</h2>
+  <div class="card">
+    <table>
+      <tr><th>Param</th><th>Meaning</th></tr>
+      <tr><td><code>city</code></td><td>Exact city after cleaning. Ignores case; <code>gurgaon</code>, <code>delhi</code>, <code>bangalore</code> map to their current names.</td></tr>
+      <tr><td><code>q</code></td><td>Substring of the job title, case-insensitive.</td></tr>
+      <tr><td><code>fresher_only</code></td><td>Default <code>true</code> (posts accepting 0–1 years). Pass <code>false</code> for every post.</td></tr>
+    </table>
+  </div>
+
+  <footer>Python stdlib only, no dependencies · <a href="https://github.com/Aryanpawar67/job-feed">Source on GitHub</a></footer>
+</main>
+</body>
+</html>

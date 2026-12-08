@@ -24,3 +24,9 @@ def test_jobs_endpoint(base, path):
 
 def test_unknown_path_is_404(base):
     assert get(base + "/nope")[0] == 404
+
+def test_home_page_is_html(base):
+    r = urllib.request.urlopen(base + "/")
+    body = r.read().decode()
+    assert r.headers["Content-Type"].startswith("text/html")
+    assert "/jobs?city=Pune&amp;q=analyst" in body and "{{" not in body
