@@ -18,3 +18,13 @@ def test_search_newest_first():
 
 def test_fresher_only_false_includes_more():
     assert len(search(JOBS, fresher_only=False)) > len(search(JOBS))
+
+def test_search_tolerates_minimal_posts():
+    a = {"company": "Acme Labs", "title": "Data Analyst", "city": "pune", "url": "u"}
+    assert search([a], city="Pune", fresher_only=False)[0]["city"] == "Pune"
+    assert search([a]) == []  # no experience -> not a fresher post
+
+def test_senior_post_does_not_hide_fresher_twin():
+    senior = {"company": "A", "title": "Dev", "city": "Pune", "experience": "5+ years", "url": "u1"}
+    fresher = {"company": "A", "title": "Dev", "city": "pune", "experience": "Fresher", "url": "u2"}
+    assert [j["url"] for j in fresher_feed([senior, fresher])] == ["u2"]
