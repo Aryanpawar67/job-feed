@@ -25,7 +25,7 @@ HOME = _home_page().encode()
 
 class Handler(BaseHTTPRequestHandler):
     def _send(self, status, body):
-        data = json.dumps(body).encode()
+        data = (json.dumps(body, indent=2, ensure_ascii=False) + "\n").encode()  # readable in a browser
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Access-Control-Allow-Origin", "*")

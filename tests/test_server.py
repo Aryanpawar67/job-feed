@@ -30,3 +30,7 @@ def test_home_page_is_html(base):
     body = r.read().decode()
     assert r.headers["Content-Type"].startswith("text/html")
     assert "/jobs?city=Pune&amp;q=analyst" in body and "{{" not in body
+
+def test_jobs_json_is_pretty_printed(base):
+    raw = urllib.request.urlopen(base + "/jobs?city=Pune&q=analyst").read().decode()
+    assert raw.startswith("[\n  {\n") and json.loads(raw)[0]["id"] == "J156"
