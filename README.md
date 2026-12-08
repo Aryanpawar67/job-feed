@@ -10,3 +10,6 @@ Run the tests: `pip install pytest && pytest -q`. Three tests fail today. See `I
 
 - Local: `python -m jobfeed.server`, then `curl 'localhost:8000/jobs?city=Pune&q=analyst'` (set `PORT` to change).
 - Vercel: `api/jobs.py` wraps the same handler; `vercel.json` rewrites `/jobs` to it. No dependencies to install.
+
+## How this was built
+See [`WORKLOG.md`](WORKLOG.md) for the full step-by-step log (bugs, the dedupe judgment call, the Vercel debugging, verification) and [`NOTES.md`](NOTES.md) for the 10-line summary.
