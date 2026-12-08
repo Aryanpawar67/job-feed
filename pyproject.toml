@@ -1,0 +1,7 @@
+# Only here to tell Vercel which Python to build with (its runtime needs 3.12+).
+# The code itself is stdlib-only and also runs/tests fine on Python 3.10+.
+[project]
+name = "job-feed"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []

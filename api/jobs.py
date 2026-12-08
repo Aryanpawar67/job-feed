@@ -1,5 +1,9 @@
-"""Vercel Python function. Vercel looks for a class named `handler`."""
+"""Vercel Python function: Vercel looks for a top-level class named `handler`."""
 import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from jobfeed.server import Handler as handler  # noqa: E402,F401
+from jobfeed.server import Handler  # noqa: E402
+
+
+class handler(Handler):
+    pass
