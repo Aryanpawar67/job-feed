@@ -1,4 +1,5 @@
 # Notes
+**Live:** https://job-feed-jade.vercel.app/jobs?city=Pune&q=analyst (Vercel, auto-deploys from `main`)
 - **Broke 1:** `min_years` took the *last* number, so "0-2 yrs"/"1-3 years" read as 2/3 and freshers were dropped. Now takes `min()`.
 - **Broke 2:** `normalize_city` looked up aliases case-sensitively ("bangalore" hit, "Bangalore" missed). Now lowercases + squashes whitespace first.
 - **Broke 3:** `dedupe` keyed on raw strings, so "DATA ANALYST"/"pune" repeats (the 25 `?utm_source=feed` copies) survived. Key is now casefolded company + title + *normalized* city.
